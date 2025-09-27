@@ -37,6 +37,44 @@
         .modal-content {
             transition: transform 0.3s ease;
         }
+        
+        /* Estilos para o Tooltip de Informação */
+        .info-tooltip {
+            position: relative;
+            cursor: pointer;
+        }
+        .info-tooltip .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: #334155;
+            color: #fff;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: normal;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px; /* Metade da largura */
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .info-tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #334155 transparent transparent transparent;
+        }
+        .info-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
@@ -114,17 +152,27 @@
         <!-- Seção de Resultados -->
         <div id="results" class="mt-12 hidden">
             <h2 class="text-3xl font-bold text-center mb-4 text-slate-700">Seu Diagnóstico Financeiro</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            
+            <!-- Linha 1 de Indicadores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Card: Lucro Líquido -->
-                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center">
+                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center relative">
+                     <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">É o dinheiro que realmente sobra no caixa do seu negócio após pagar TODAS as despesas, incluindo custos, seu salário e os impostos. É o indicador mais importante da saúde financeira.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Lucro Líquido</h3>
                     <p id="lucroLiquido" class="text-4xl font-bold text-green-600 my-2">R$ 0,00</p>
                     <p id="margemLiquida" class="text-lg font-semibold text-green-500">Margem de 0%</p>
                 </div>
                 <!-- Card: Ponto de Equilíbrio -->
-                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center">
+                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">Mostra o faturamento mínimo (em R$) ou o nº de pacientes que você precisa atender no mês apenas para cobrir todos os seus custos. A partir daqui, seu negócio começa a dar lucro.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Ponto de Equilíbrio</h3>
-                    <div class="flex flex-col justify-center flex-grow">
+                    <div class="flex flex-col justify-center flex-grow mt-2">
                         <p id="pontoEquilibrio" class="text-4xl font-bold text-blue-600 leading-tight">0</p>
                         <p class="text-md font-semibold text-blue-500">pacientes/mês</p>
                         <div class="w-full border-t border-slate-200 my-2"></div>
@@ -132,19 +180,35 @@
                     </div>
                 </div>
                 <!-- Card: Ticket Médio -->
-                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center">
+                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">Calcula o valor médio que cada paciente ativo gera para o seu negócio no mês. É calculado dividindo o faturamento total pelo número de pacientes.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Ticket Médio</h3>
                     <p id="ticketMedio" class="text-4xl font-bold text-purple-600 my-2">R$ 0,00</p>
                     <p class="text-lg font-semibold text-purple-500">por paciente</p>
                 </div>
+            </div>
+
+            <!-- Linha 2 de Indicadores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 justify-center">
                  <!-- Card: Margem de Contribuição -->
-                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center">
+                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center lg:col-start-1 xl:col-start-2 relative">
+                     <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">Indica quanto cada paciente 'contribui' para pagar os custos fixos e gerar lucro, após descontar os custos diretos com materiais.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Margem de Contribuição</h3>
                     <p id="margemContribuicao" class="text-4xl font-bold text-orange-500 my-2">R$ 0,00</p>
                     <p class="text-lg font-semibold text-orange-400">por paciente</p>
                 </div>
                 <!-- Card: Custo de Aquisição (CAC) -->
-                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center">
+                <div class="result-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">Mostra quanto você investe em marketing para conquistar cada novo paciente. O ideal é que o valor que o paciente te gera (LTV) seja muito maior que o seu CAC.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Custo de Aquisição (CAC)</h3>
                     <p id="cac" class="text-4xl font-bold text-pink-600 my-2">R$ 0,00</p>
                     <p class="text-lg font-semibold text-pink-500">por novo paciente</p>
@@ -154,7 +218,11 @@
             <h2 class="text-3xl font-bold text-center mt-12 mb-4 text-slate-700">Reservas e Segurança</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Card: Saúde do Caixa -->
-                <div id="caixaCard" class="strategic-card p-6 rounded-2xl shadow-lg flex items-center">
+                <div id="caixaCard" class="strategic-card p-6 rounded-2xl shadow-lg flex items-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">Compara seu saldo atual em conta com seus custos fixos mensais. Indica por quantos meses seu negócio conseguiria sobreviver se não entrasse mais nenhuma receita.</span>
+                    </div>
                     <div id="caixaIcon" class="mr-6 text-4xl"></div>
                     <div>
                         <h3 id="caixaTitle" class="text-xl font-bold">Saúde do Caixa</h3>
@@ -162,13 +230,21 @@
                     </div>
                 </div>
                 <!-- Card: Capital de Giro Ideal -->
-                <div class="strategic-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center">
+                <div class="strategic-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">É o valor mínimo que seu negócio precisa ter em caixa (1 mês de custos) para pagar as contas do dia a dia com tranquilidade, sem depender de antecipação de recebíveis.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Capital de Giro Ideal</h3>
                     <p id="capitalDeGiro" class="text-4xl font-bold text-teal-600 my-2">R$ 0,00</p>
                     <p class="text-xs text-slate-500 mt-1">Valor para 'girar' por <strong>1 mês</strong> com segurança.</p>
                 </div>
                 <!-- Card: Colchão de Segurança -->
-                <div class="strategic-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center">
+                <div class="strategic-card bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col items-center text-center justify-center relative">
+                    <div class="info-tooltip absolute top-4 right-4 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.064.293.006.399.287.47l.45.082.082-.38-2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        <span class="tooltip-text">É a sua reserva de emergência para o negócio (6 meses de custos). Serve para cobrir imprevistos, crises ou períodos de baixa sem comprometer a operação.</span>
+                    </div>
                     <h3 class="text-lg font-semibold text-slate-600">Colchão de Segurança</h3>
                     <p id="colchaoDeSeguranca" class="text-4xl font-bold text-indigo-600 my-2">R$ 0,00</p>
                     <p class="text-xs text-slate-500 mt-1">Valor para cobrir <strong>6 meses</strong> de custos e imprevistos.</p>
@@ -420,17 +496,17 @@
             const caixaCard = document.getElementById('caixaCard'), caixaIcon = document.getElementById('caixaIcon'),
                   caixaTitle = document.getElementById('caixaTitle'), caixaText = document.getElementById('caixaText');
             if (!isFinite(data.mesesDeCaixa) || data.mesesDeCaixa >= 6) {
-                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-green-100 text-green-800';
+                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-green-100 text-green-800 relative';
                 caixaIcon.innerHTML = '✅';
                 caixaTitle.textContent = 'Parabéns! Caixa Saudável';
                 caixaText.textContent = `Seu saldo atual cobre ${isFinite(data.mesesDeCaixa) ? data.mesesDeCaixa.toFixed(1) + ' meses' : 'todos os'} de custos fixos.`;
             } else if (data.mesesDeCaixa >= 1) {
-                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-yellow-100 text-yellow-800';
+                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-yellow-100 text-yellow-800 relative';
                 caixaIcon.innerHTML = '⚠️';
                 caixaTitle.textContent = 'Atenção! Caixa em Observação';
                 caixaText.textContent = `Seu caixa cobre ${data.mesesDeCaixa.toFixed(1)} meses. Você tem capital de giro, mas precisa focar em construir seu colchão de segurança (meta: 6 meses).`;
             } else {
-                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-red-100 text-red-800';
+                caixaCard.className = 'strategic-card p-6 rounded-2xl shadow-lg flex items-center bg-red-100 text-red-800 relative';
                 caixaIcon.innerHTML = '🚨';
                 caixaTitle.textContent = 'Alerta! Caixa em Risco';
                 caixaText.textContent = `Seu saldo atual não cobre nem 1 mês de despesas. Sua prioridade máxima é formar seu capital de giro.`;
